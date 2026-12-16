@@ -25,7 +25,7 @@
   }
 
   /* ---------- Shared links ---------- */
-  $$('[data-wa]').forEach(a => { a.href = waLink('Hola Anyways Shoes, quiero ver el catálogo.'); });
+  $$('[data-wa]').forEach(a => { a.href = waLink('¡Hola Anyways Shoes! Vi el catálogo y quiero preguntar por un par.'); });
   if (CFG.whatsappLabel) $$('[data-wa-label]').forEach(a => { a.textContent = CFG.whatsappLabel; a.style.whiteSpace = 'nowrap'; });
   if (CFG.address) {
     $$('[data-address]').forEach(a => { a.textContent = CFG.address; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CFG.address); });
@@ -55,7 +55,7 @@
     return `<article class="card is-entering" style="--i:${i}">
       <div class="card-frame" data-open="${p.id}" aria-hidden="true">${tag}<div class="card-photo">${media}</div>${play}</div>
       <h3 class="card-name"><span class="card-brand">${esc(brandName(p))}</span>${esc(title(p))}</h3>
-      <button class="btn btn-dark" type="button" data-open="${p.id}" aria-label="Ver ${esc(fullName(p))}"><span class="lbl">Ver producto -</span> <span class="price-tag">${esc(priceText(p))}</span></button>
+      <button class="btn btn-dark" type="button" data-open="${p.id}" aria-label="Ver ${esc(fullName(p))}"><span class="lbl">Ver el par -</span> <span class="price-tag">${esc(priceText(p))}</span></button>
     </article>`;
   }
 
@@ -75,10 +75,10 @@
   /* ---------- Brands rail ---------- */
   const rail = $('[data-brand-rail]');
   rail.innerHTML = BRANDS.map(b => `
-    <button class="brand-card" type="button" data-brand="${b.slug}" aria-label="Ver ${esc(b.name)}, ${b.count} productos">
+    <button class="brand-card" type="button" data-brand="${b.slug}" aria-label="Ver ${esc(b.name)}, ${b.count} referencias">
       <img src="${b.cover}" alt="" loading="lazy" decoding="async">
       <span class="brand-label">
-        <span><span class="brand-name">${esc(b.name)}</span><span class="brand-count">${b.count} ${b.count === 1 ? 'producto' : 'productos'}</span></span>
+        <span><span class="brand-name">${esc(b.name)}</span><span class="brand-count">${b.count} ${b.count === 1 ? 'referencia' : 'referencias'}</span></span>
         <span class="brand-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </span>
     </button>`).join('');
@@ -133,8 +133,8 @@
     const slice = list.slice((state.page - 1) * CFG.perPage, state.page * CFG.perPage);
 
     $$('[data-tag]', tagsEl).forEach(t => t.setAttribute('aria-pressed', String(t.dataset.tag === state.brand)));
-    titleEl.textContent = state.brand === 'all' ? 'TODO EL CATÁLOGO' : BRAND[state.brand].name.toUpperCase();
-    countEl.textContent = list.length === 1 ? '1 producto' : `${list.length} productos`;
+    titleEl.textContent = state.brand === 'all' ? 'ENCUENTRA TU PAR' : BRAND[state.brand].name.toUpperCase();
+    countEl.textContent = list.length === 1 ? '1 referencia' : `${list.length} referencias`;
     emptyEl.hidden = list.length > 0;
 
     const url = new URL(location.href);
@@ -232,7 +232,7 @@
   let current = null, size = '';
 
   function orderText() {
-    return `Hola Anyways Shoes, me interesa: ${fullName(current)}` + (size ? `, talla ${size}` : '') + `. ¿Está disponible? ${pageUrl()}?p=${current.id}`;
+    return `¡Hola Anyways Shoes! Me interesa este par: ${fullName(current)}` + (size ? `, talla ${size}` : '') + `. ¿Está disponible? ${pageUrl()}?p=${current.id}`;
   }
   function openProduct(id) {
     const p = PRODUCTS.find(x => x.id === id);
@@ -244,11 +244,11 @@
     $('[data-p-name]').textContent = fullName(p).toUpperCase();
     $('[data-p-price]').textContent = p.price ? priceText(p) : 'Precio por WhatsApp';
     $('[data-p-new]').hidden = !isNew(p);
-    $('[data-p-about]').textContent = p.about || `${brandName(p)}, referencia ${p.ref}. Elige tu talla y escríbenos: te confirmamos precio y disponibilidad.`;
+    $('[data-p-about]').textContent = p.about || `${brandName(p)} referencia ${p.ref}. Escoge tu talla, toca el botón y te llega todo listo por WhatsApp.`;
     sizesEl.innerHTML = CFG.sizes.map(s => `<button type="button" aria-pressed="false" data-size="${s}">${s}</button>`).join('');
     $('[data-p-order]').href = waLink(orderText());
     const brandBtn = $('[data-p-brand]');
-    brandBtn.textContent = `Ver más ${brandName(p)}`;
+    brandBtn.textContent = `Más de ${brandName(p)}`;
     brandBtn.dataset.brandSlug = p.brand;
     const same = PRODUCTS.filter(x => x.brand === p.brand && x.id !== p.id);
     const start = Math.max(0, same.findIndex(x => x.ref > p.ref));
@@ -295,7 +295,7 @@
     clubErr.hidden = !!name;
     club.name.setAttribute('aria-invalid', String(!name));
     if (!name) { club.name.focus(); return; }
-    window.open(waLink(`Hola Anyways Shoes, soy ${name} y quiero unirme al Club Anyways para enterarme de los nuevos drops.`), '_blank', 'noopener');
+    window.open(waLink(`¡Hola Anyways Shoes! Soy ${name} y quiero entrar al Club Anyways para enterarme de cada drop.`), '_blank', 'noopener');
   });
   club.name.setAttribute('aria-describedby', 'club-error');
   clubErr.id = 'club-error';

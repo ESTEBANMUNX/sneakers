@@ -3,14 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anyways Shoes · Catálogo de zapatillas por marca</title>
-<meta name="description" content="Catálogo de Anyways Shoes: zapatillas Nike, Adidas, New Balance, Puma, Vans, Converse, Asics y más. Elige tu par y pídelo por WhatsApp.">
+<title>Anyways Shoes · Tenis en Tunja: Nike, Adidas, New Balance y más</title>
+<meta name="description" content="Más de 270 referencias de 12 marcas: Nike, Adidas, New Balance, Puma, Vans, Converse y más. Escoge tu par y pídelo por WhatsApp. Estamos en Tunja.">
 <meta name="theme-color" content="#E7E7E3">
-<meta property="og:title" content="Anyways Shoes · Catálogo">
-<meta property="og:description" content="Zapatillas por marca. Elige tu par y pídelo por WhatsApp.">
+<link rel="canonical" href="https://estebanmunx.github.io/sneakers/">
+<meta property="og:site_name" content="Anyways Shoes">
+<meta property="og:locale" content="es_CO">
 <meta property="og:type" content="website">
-<meta property="og:image" content="media/nike/nike-029-xl.webp">
-<link rel="icon" type="image/png" href="assets/logo-dark-h.png">
+<meta property="og:url" content="https://estebanmunx.github.io/sneakers/">
+<meta property="og:title" content="Anyways Shoes · Pisa firme">
+<meta property="og:description" content="12 marcas, más de 270 referencias. Escoge tu par y pídelo por WhatsApp. Tunja, Colombia.">
+<meta property="og:image" content="https://estebanmunx.github.io/sneakers/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anyways Shoes: Pisa firme. Tenis de 12 marcas en Tunja.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anyways Shoes · Pisa firme">
+<meta name="twitter:description" content="12 marcas, más de 270 referencias. Pide tu par por WhatsApp.">
+<meta name="twitter:image" content="https://estebanmunx.github.io/sneakers/preview.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +40,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <nav class="nav" aria-label="Principal">
-      <a href="#drops">Nuevos drops</a>
+      <a href="#drops">Lo nuevo</a>
       <a href="#marcas">Marcas</a>
       <a href="#videos">Videos</a>
     </nav>
@@ -45,7 +58,7 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
-    <a href="#drops">Nuevos drops</a>
+    <a href="#drops">Lo nuevo</a>
     <a href="#marcas">Marcas</a>
     <a href="#catalogo">Catálogo</a>
     <a href="#videos">Videos</a>
@@ -54,15 +67,15 @@
   <main>
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="hero-title" data-enter><span>DO IT</span> <span class="blue">RIGHT</span></h1>
+      <h1 id="hero-title" class="hero-title" data-enter><span>PISA</span> <span class="blue">FIRME</span></h1>
       <div class="hero-media" data-enter>
         <img class="hero-img" src="media/nike/nike-029-xl.webp" alt="Nike Dunk Low café y blanco" width="1400" height="1400" fetchpriority="high">
-        <span class="hero-side">Elegido del mes en Anyways</span>
+        <span class="hero-side">El par del mes</span>
         <div class="hero-copy">
-          <p class="hero-kicker">12 marcas en un solo catálogo</p>
+          <p class="hero-kicker">12 marcas · Un solo lugar · Tunja</p>
           <h2 class="hero-name">NIKE DUNK LOW</h2>
-          <p class="hero-text">Mira el catálogo completo por marca y pide tu talla por WhatsApp.</p>
-          <a class="btn btn-blue" href="#catalogo">Ver catálogo</a>
+          <p class="hero-text">Los tenis que todos quieren, en un solo catálogo. Escoge el tuyo y pídelo por WhatsApp.</p>
+          <a class="btn btn-blue" href="#catalogo">Ver todos los pares</a>
         </div>
         <div class="hero-thumbs">
           <button type="button" class="hero-thumb" data-hero="media/nike/nike-057" data-name="NIKE AIR MAX 1" data-alt="Nike Air Max 1 blanco, gris y rojo" aria-label="Ver Nike Air Max 1"><img src="media/nike/nike-057.webp" alt="" width="160" height="160" loading="lazy"></button>
@@ -74,8 +87,8 @@
     <!-- New drops -->
     <section class="section" id="drops" aria-labelledby="drops-title">
       <div class="section-head">
-        <h2 id="drops-title" class="display">NO TE PIERDAS<br>LOS NUEVOS DROPS</h2>
-        <a class="btn btn-blue" href="#catalogo" data-filter-new>Ver nuevos</a>
+        <h2 id="drops-title" class="display">LO NUEVO<br>ACABA DE LLEGAR</h2>
+        <a class="btn btn-blue" href="#catalogo" data-filter-new>Ver lo nuevo</a>
       </div>
       <div class="grid grid-4" data-drops></div>
     </section>
@@ -83,7 +96,7 @@
     <!-- Brands (dark block) -->
     <section class="brands" id="marcas" aria-labelledby="brands-title">
       <div class="brands-head">
-        <h2 id="brands-title" class="display">MARCAS</h2>
+        <h2 id="brands-title" class="display">ELIGE TU MARCA</h2>
         <div class="arrows">
           <button class="arrow" type="button" data-scroll="-1" aria-label="Marcas anteriores"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="arrow" type="button" data-scroll="1" aria-label="Más marcas"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -96,12 +109,12 @@
     <section class="section catalog" id="catalogo" aria-labelledby="catalog-title">
       <div class="catalog-top">
         <div>
-          <h2 id="catalog-title" class="heading" data-catalog-title>TODO EL CATÁLOGO</h2>
+          <h2 id="catalog-title" class="heading" data-catalog-title>ENCUENTRA TU PAR</h2>
           <p class="muted" data-catalog-count aria-live="polite"></p>
         </div>
         <label class="search">
-          <span class="sr-only">Buscar por marca o referencia</span>
-          <input type="search" data-search placeholder="Buscar marca o referencia" autocomplete="off">
+          <span class="sr-only">Busca por marca o referencia</span>
+          <input type="search" data-search placeholder="Busca marca o referencia" autocomplete="off">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </label>
       </div>
@@ -114,13 +127,13 @@
           </fieldset>
           <fieldset class="filter-group">
             <legend>Tipo</legend>
-            <label class="check"><input type="checkbox" data-only-new> <span>Solo nuevos</span></label>
+            <label class="check"><input type="checkbox" data-only-new> <span>Solo lo nuevo</span></label>
             <label class="check"><input type="checkbox" data-only-video> <span>Con video</span></label>
           </fieldset>
         </aside>
         <div>
           <div class="grid grid-3" data-grid></div>
-          <p class="empty" data-empty hidden>No encontramos pares con ese filtro. <button type="button" class="link" data-reset>Ver todo el catálogo</button></p>
+          <p class="empty" data-empty hidden>Nada por aquí con ese filtro. <button type="button" class="link" data-reset>Ver todo el catálogo</button></p>
           <nav class="pager" aria-label="Páginas del catálogo" data-pager></nav>
         </div>
       </div>
@@ -129,8 +142,8 @@
     <!-- Videos -->
     <section class="section" id="videos" aria-labelledby="videos-title">
       <div class="section-head">
-        <h2 id="videos-title" class="display">EN VIDEO</h2>
-        <a class="btn btn-blue" href="#catalogo" data-filter-video>Ver todos</a>
+        <h2 id="videos-title" class="display">MÍRALOS<br>EN VIDEO</h2>
+        <a class="btn btn-blue" href="#catalogo" data-filter-video>Ver todos los videos</a>
       </div>
       <div class="grid grid-3" data-videos></div>
     </section>
@@ -138,13 +151,13 @@
     <!-- Club block -->
     <section class="club" aria-labelledby="club-title">
       <div class="club-copy">
-        <h2 id="club-title" class="club-title">ÚNETE AL CLUB ANYWAYS Y ENTÉRATE PRIMERO DE CADA DROP</h2>
-        <p class="club-sub">Te avisamos por WhatsApp cuando llegan pares nuevos.</p>
+        <h2 id="club-title" class="club-title">ÚNETE AL CLUB ANYWAYS Y PILLA CADA DROP ANTES QUE NADIE</h2>
+        <p class="club-sub">Déjanos tu nombre y te escribimos por WhatsApp cuando lleguen pares nuevos.</p>
         <form class="club-form" data-club novalidate>
           <label class="sr-only" for="club-name">Tu nombre</label>
           <input class="field" id="club-name" name="name" type="text" placeholder="Tu nombre" autocomplete="given-name" required>
-          <button class="btn btn-dark" type="submit">Unirme</button>
-          <p class="field-help" data-club-error hidden>Escribe tu nombre para unirte.</p>
+          <button class="btn btn-dark" type="submit">Quiero entrar</button>
+          <p class="field-help" data-club-error hidden>Escribe tu nombre para entrar al club.</p>
         </form>
       </div>
       <img class="club-logo" src="assets/logo-light.png" width="446" height="289" alt="" loading="lazy">
@@ -155,8 +168,8 @@
   <footer class="footer">
     <div class="footer-cols">
       <div class="footer-about">
-        <h3>Sobre nosotros</h3>
-        <p>Anyways Shoes reúne zapatillas de las marcas que más se buscan. Mira el catálogo, elige tu par y te confirmamos talla y precio por WhatsApp.</p>
+        <h3>Somos Anyways</h3>
+        <p>Tenis de las marcas que más se mueven, desde Tunja. Mira el catálogo, escoge tu par y te confirmamos talla y precio por WhatsApp.</p>
       </div>
       <div>
         <h3>Marcas</h3>
@@ -165,7 +178,7 @@
       <div>
         <h3>Catálogo</h3>
         <ul class="footer-list">
-          <li><a href="#drops">Nuevos drops</a></li>
+          <li><a href="#drops">Lo nuevo</a></li>
           <li><a href="#catalogo">Todo el catálogo</a></li>
           <li><a href="#videos">Videos</a></li>
         </ul>
@@ -196,7 +209,7 @@
       <h2 id="p-name" class="heading" data-p-name></h2>
       <p class="price" data-p-price></p>
       <fieldset class="sizes">
-        <legend>Talla <span class="muted">(te confirmamos disponibilidad)</span></legend>
+        <legend>Tu talla <span class="muted">(te confirmamos si hay)</span></legend>
         <div class="size-grid" data-sizes></div>
       </fieldset>
       <div class="product-actions">
@@ -204,16 +217,16 @@
         <button class="btn btn-blue btn-lg" type="button" data-p-brand>Ver más</button>
       </div>
       <div class="about">
-        <h3>Sobre el producto</h3>
+        <h3>Cómo pedirlo</h3>
         <p data-p-about></p>
         <ul>
-          <li>Escríbenos con la referencia y tu talla.</li>
+          <li>Mándanos la referencia y tu talla.</li>
           <li>Te respondemos con precio, disponibilidad y envío.</li>
         </ul>
       </div>
     </div>
     <div class="product-more">
-      <h3 class="subheading">TAMBIÉN TE PUEDE GUSTAR</h3>
+      <h3 class="subheading">TAMBIÉN TE VAN A GUSTAR</h3>
       <div class="grid grid-4" data-p-more></div>
     </div>
   </div>

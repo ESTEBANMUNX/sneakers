@@ -160,7 +160,8 @@ button { font: inherit; color: inherit; }
   padding: 24px 12px; border-radius: 0 16px 16px 0;
   font: 600 16px/1 var(--font-rubik);
 }
-.hero-copy { position: absolute; left: 48px; bottom: 48px; z-index: 1; max-width: 520px; color: var(--color-white); }
+.hero-copy { position: absolute; left: 48px; bottom: 48px; z-index: 1; max-width: 520px; color: var(--color-white); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero-copy .btn { text-shadow: none; }
 .hero-kicker { font: 600 16px/1.3 var(--font-open-sans); color: var(--color-gray-2); margin-bottom: 8px; }
 .hero-name { font-size: clamp(36px, 5.2vw, 74px); line-height: .95; margin-bottom: 12px; }
 .hero-text { font-size: clamp(16px, 1.4vw, 24px); line-height: 1.3; margin-bottom: 24px; }
