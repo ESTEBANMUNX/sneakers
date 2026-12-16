@@ -8,7 +8,7 @@ window.ANYWAYS_CONFIG = {
   // Dirección de la tienda. Vacía: no se muestra.
   address: "Calle 45 4-79, Tunja, Colombia",
   // Enlace completo de Instagram. Vacío: el enlace no se muestra.
-  instagram: "",
+  instagram: "https://www.instagram.com/anyways_shoes",
   // Tallas que se ofrecen en la ficha de producto.
   sizes: ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"],
   // Productos por página en el catálogo.
