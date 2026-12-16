@@ -214,7 +214,7 @@ button { font: inherit; color: inherit; }
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   background: rgba(35,35,33,.78); color: var(--color-white);
 }
-.card-name { font: 600 clamp(16px, 1.7vw, 24px)/1.15 var(--font-rubik); text-transform: uppercase; }
+.card-name { flex: 1; font: 600 clamp(16px, 1.7vw, 24px)/1.15 var(--font-rubik); text-transform: uppercase; }
 .card-brand { display: block; font: 600 12px/1 var(--font-open-sans); color: var(--color-gray-main); text-transform: none; margin-bottom: 6px; }
 .card .btn { width: 100%; min-height: 48px; justify-content: center; }
 .card .btn .price-tag { color: var(--color-yellow); }
@@ -394,6 +394,7 @@ button.tag[aria-pressed="true"] .n { color: var(--color-gray-2); }
 .product-info .tag { align-self: flex-start; }
 .product-info .heading { padding-right: 48px; }
 .price { font: 600 24px/1 var(--font-rubik); color: var(--color-blue); }
+.p-ref { font: 600 14px/1 var(--font-open-sans); margin-bottom: -8px; }
 .sizes { border: 0; padding: 0; margin: 8px 0 0; }
 .sizes legend { font: 600 16px/1 var(--font-rubik); text-transform: uppercase; margin-bottom: 12px; padding: 0; }
 .sizes legend .muted { font: 400 14px/1 var(--font-open-sans); text-transform: none; }

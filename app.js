@@ -15,7 +15,7 @@
   const isNew = p => !!NEWEST && p.date === NEWEST;
   const brandName = p => (BRAND[p.brand] ? BRAND[p.brand].name : p.brand);
   const title = p => (p.name ? p.name : `REF. ${p.ref}`);
-  const fullName = p => `${brandName(p)} ${title(p)}`;
+  const fullName = p => (BRAND[p.brand] && BRAND[p.brand].noPrefix ? title(p) : `${brandName(p)} ${title(p)}`);
   const priceText = p => (p.price ? '$ ' + Number(p.price).toLocaleString('es-CO') : 'Consultar');
   const pageUrl = () => location.href.split('#')[0].split('?')[0];
 
@@ -54,7 +54,7 @@
       : `<img src="${p.img}" alt="${esc(fullName(p))}" loading="lazy" decoding="async" width="720" height="${Math.round(720 * p.h / p.w)}">`;
     return `<article class="card is-entering" style="--i:${i}">
       <div class="card-frame" data-open="${p.id}" aria-hidden="true">${tag}<div class="card-photo">${media}</div>${play}</div>
-      <h3 class="card-name"><span class="card-brand">${esc(brandName(p))}</span>${esc(title(p))}</h3>
+      <h3 class="card-name"><span class="card-brand">${esc(brandName(p))} · REF. ${p.ref}</span>${esc(title(p))}</h3>
       <button class="btn btn-dark" type="button" data-open="${p.id}" aria-label="Ver ${esc(fullName(p))}"><span class="lbl">Ver el par -</span> <span class="price-tag">${esc(priceText(p))}</span></button>
     </article>`;
   }
@@ -232,7 +232,7 @@
   let current = null, size = '';
 
   function orderText() {
-    return `¡Hola Anyways Shoes! Me interesa este par: ${fullName(current)}` + (size ? `, talla ${size}` : '') + `. ¿Está disponible? ${pageUrl()}?p=${current.id}`;
+    return `¡Hola Anyways Shoes! Me interesa este par: ${fullName(current)} (REF. ${current.ref})` + (size ? `, talla ${size}` : '') + `. ¿Está disponible? ${pageUrl()}?p=${current.id}`;
   }
   function openProduct(id) {
     const p = PRODUCTS.find(x => x.id === id);
@@ -242,9 +242,10 @@
       ? `<video controls autoplay muted playsinline poster="${p.img}"><source src="${p.video}" type="video/mp4"></video>`
       : `<img src="${p.xl}" alt="${esc(fullName(p))}" width="1400" height="${Math.round(1400 * p.h / p.w)}">`;
     $('[data-p-name]').textContent = fullName(p).toUpperCase();
+    $('[data-p-ref]').textContent = `${brandName(p)} · REF. ${p.ref}`;
     $('[data-p-price]').textContent = p.price ? priceText(p) : 'Precio por WhatsApp';
     $('[data-p-new]').hidden = !isNew(p);
-    $('[data-p-about]').textContent = p.about || `${brandName(p)} referencia ${p.ref}. Escoge tu talla, toca el botón y te llega todo listo por WhatsApp.`;
+    $('[data-p-about]').textContent = p.about || `${fullName(p)}. Escoge tu talla, toca el botón y te llega todo listo por WhatsApp.`;
     sizesEl.innerHTML = CFG.sizes.map(s => `<button type="button" aria-pressed="false" data-size="${s}">${s}</button>`).join('');
     $('[data-p-order]').href = waLink(orderText());
     const brandBtn = $('[data-p-brand]');
